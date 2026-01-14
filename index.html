@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Alerta de Segurança</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#000;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+  }
+  .box{
+    background:#111;
+    border:2px solid #d32f2f;
+    border-radius:10px;
+    padding:25px;
+    width:90%;
+    max-width:400px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(211,47,47,.6);
+  }
+  h1{
+    color:#ff3b3b;
+    font-size:20px;
+    margin-bottom:15px;
+  }
+  p{
+    font-size:14px;
+    line-height:1.4;
+  }
+  .progress{
+    margin:20px 0;
+    height:12px;
+    background:#333;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .bar{
+    height:100%;
+    width:0%;
+    background:#ff3b3b;
+    transition:width .5s;
+  }
+  .joke{
+    display:none;
+    font-size:18px;
+    font-weight:bold;
+    color:#25d366;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>⚠ Ameaça detectada</h1>
+  <p id="msg">
+    Um vírus foi identificado no WhatsApp.<br><br>
+    Dados da conta podem estar sendo monitorados.
+  </p>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <p id="status">Analisando arquivos do sistema…</p>
+
+  <div class="joke" id="joke">
+    😂😂😂<br>
+    CALMA!<br>
+    Isso NÃO é um vírus.<br><br>
+    É só zoeira 😈
+  </div>
+</div>
+
+<script>
+let progresso = 0;
+let barra = document.getElementById("bar");
+let status = document.getElementById("status");
+
+let interval = setInterval(() => {
+  progresso += 10;
+  barra.style.width = progresso + "%";
+
+  if(progresso === 30){
+    status.innerText = "Detectando comportamento suspeito...";
+  }
+  if(progresso === 60){
+    status.innerText = "Possível invasão em andamento...";
+  }
+  if(progresso === 90){
+    status.innerText = "Finalizando varredura...";
+  }
+  if(progresso >= 100){
+    clearInterval(interval);
+    document.getElementById("msg").style.display = "none";
+    document.querySelector(".progress").style.display = "none";
+    status.style.display = "none";
+    document.getElementById("joke").style.display = "block";
+  }
+}, 900);
+</script>
+
+</body>
+</html>
